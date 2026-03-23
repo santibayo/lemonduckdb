@@ -1,0 +1,7 @@
+{
+  "port": 8080,
+  "timeout": "1s",
+  "error_file": "./error.log",
+  "allowed_ips": ["127.0.0.1", "192.168.1.10", "::1"],
+  "command" : "/Users/santi/.duckdb/cli/latest/duckdb -json -c \"SELECT ip_src,ip_dst,port_dst,proto,concat_ws('_', ip_src, ip_dst, proto, port_dst) as net_key,sum(size) as total_len, strftime(now(), '%Y-%m-%d_%H:%M') AS window_id FROM read_json_auto('/dev/stdin') group by net_key, proto,ip_src,ip_dst,port_dst,window_id\"|jq -c '.[]'"
+}
